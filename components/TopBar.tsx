@@ -2,7 +2,9 @@
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Bell, ChevronDown, User, LogOut, Sun, Moon, LayoutDashboard, MessageSquare } from 'lucide-react';
+import { Bell, ChevronDown, User, LogOut, Sun, Moon, LayoutDashboard, MessageSquare, HelpCircle } from 'lucide-react';
+
+const HELP_CENTRE_URL = 'https://help.jjshighperformance.com.au';
 import { useTheme } from './ThemeProvider';
 import { useAuth } from './AuthProvider';
 import { useNotifications } from '@/hooks/useNotifications';
@@ -183,6 +185,15 @@ export default function TopBar() {
                     <LayoutDashboard size={18} /> Switch to Admin
                   </Link>
                 )}
+                <a
+                  href={HELP_CENTRE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setShowUser(false)}
+                  className="flex items-center gap-3 px-4 py-3.5 hover:bg-jj-neutral dark:hover:bg-gray-700 text-base text-gray-700 dark:text-gray-200"
+                >
+                  <HelpCircle size={18} /> Help Centre
+                </a>
                 <hr className="my-2 border-jj-grey/40 dark:border-gray-700" />
                 <button
                   onClick={signOut}
@@ -211,6 +222,15 @@ export default function TopBar() {
                   <LayoutDashboard size={16} /> Switch to Admin
                 </Link>
               )}
+              <a
+                href={HELP_CENTRE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setShowUser(false)}
+                className="flex items-center gap-3 px-4 py-2.5 hover:bg-jj-neutral dark:hover:bg-gray-700 text-sm text-gray-700 dark:text-gray-200"
+              >
+                <HelpCircle size={16} /> Help Centre
+              </a>
               <hr className="my-1 border-jj-grey/40 dark:border-gray-700" />
               <button
                 onClick={signOut}

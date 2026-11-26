@@ -3,8 +3,12 @@
 import { useState, useEffect } from 'react';
 import {
   User, Ruler, Bell, Video, Lock, Coins,
-  CreditCard, ShoppingBag, Receipt, Pencil, Check, X,
+  CreditCard, Receipt, Pencil, Check, X, RefreshCw, HelpCircle, ExternalLink,
 } from 'lucide-react';
+
+// Update these when the Help Centre and billing portal are ready
+const HELP_CENTRE_URL = 'https://help.jjshighperformance.com.au';
+const MANAGE_SUBSCRIPTION_URL = ''; // e.g. Stripe Customer Portal URL
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/components/AuthProvider';
 
@@ -15,9 +19,10 @@ const SECTIONS = [
   { id: 'exercise-videos',  label: 'Exercise Videos',      Icon: Video },
   { id: 'password',         label: 'Change Password',      Icon: Lock },
   { id: 'session-credits',  label: 'Session Credits',      Icon: Coins },
-  { id: 'payment',          label: 'Payment Information',  Icon: CreditCard },
-  { id: 'purchases',        label: 'Purchases',            Icon: ShoppingBag },
+  { id: 'payment',          label: 'Payment',              Icon: CreditCard },
+  { id: 'subscription',     label: 'Subscription',         Icon: RefreshCw },
   { id: 'transactions',     label: 'Transaction History',  Icon: Receipt },
+  { id: 'help',             label: 'Help Centre',          Icon: HelpCircle },
 ] as const;
 
 type SectionId = typeof SECTIONS[number]['id'];
@@ -736,30 +741,81 @@ export default function AccountPage() {
           </div>
         )}
 
-        {/* ── PURCHASES ─────────────────────────────────────────────────────── */}
-        {active === 'purchases' && (
+        {/* ── SUBSCRIPTION ──────────────────────────────────────────────────── */}
+        {active === 'subscription' && (
           <div className="max-w-2xl">
-            <h3 className="font-heading text-2xl mb-6 text-gray-900 dark:text-white">Purchases</h3>
-            <div className="space-y-6">
-              <div>
-                <p className="text-sm font-heading tracking-wide uppercase text-jj-grey dark:text-gray-500 mb-2">Main Product</p>
-                <div className="p-4 border border-jj-grey/30 dark:border-gray-700 rounded-lg text-sm text-gray-500 dark:text-gray-400">
-                  No active subscription. Contact your trainer to get set up.
+            <h3 className="font-heading text-2xl mb-6 text-gray-900 dark:text-white">Subscription</h3>
+            <div className="p-5 border border-jj-grey/30 dark:border-gray-700 rounded-xl space-y-4 mb-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-semibold text-gray-900 dark:text-white">JJ&apos;s High Performance</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Monthly subscription</p>
                 </div>
+                <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                  Active
+                </span>
               </div>
-              <div>
-                <p className="text-sm font-heading tracking-wide uppercase text-jj-grey dark:text-gray-500 mb-2">Add-ons</p>
-                <div className="p-4 border border-jj-grey/30 dark:border-gray-700 rounded-lg text-sm text-gray-500 dark:text-gray-400">
-                  No add-ons purchased.
+              <hr className="border-jj-grey/20 dark:border-gray-700" />
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                To view invoices, update your payment method, or cancel your subscription, use the link below.
+              </p>
+              {MANAGE_SUBSCRIPTION_URL ? (
+                <a
+                  href={MANAGE_SUBSCRIPTION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-gray-900 text-brand rounded-lg text-sm font-semibold hover:bg-gray-800"
+                >
+                  Manage subscription <ExternalLink size={14} />
+                </a>
+              ) : (
+                <div className="p-3 bg-jj-neutral dark:bg-gray-800 rounded-lg">
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                    Subscription management portal coming soon. Contact your trainer to make changes.
+                  </p>
                 </div>
-              </div>
-              <div>
-                <p className="text-sm font-heading tracking-wide uppercase text-jj-grey dark:text-gray-500 mb-2">Session Packs</p>
-                <div className="p-4 border border-jj-grey/30 dark:border-gray-700 rounded-lg text-sm text-gray-500 dark:text-gray-400">
-                  No session packs purchased.
-                </div>
-              </div>
+              )}
             </div>
+          </div>
+        )}
+
+        {/* ── HELP CENTRE ───────────────────────────────────────────────────── */}
+        {active === 'help' && (
+          <div className="max-w-2xl">
+            <h3 className="font-heading text-2xl mb-2 text-gray-900 dark:text-white">Help Centre</h3>
+            <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
+              Find guides, FAQs and training tips in our Help Centre.
+            </p>
+
+            <div className="space-y-2 mb-8">
+              {[
+                'Getting started with the app',
+                'How to log your workouts',
+                'Tracking your runs',
+                'Managing your subscription',
+                'Contacting your coach',
+              ].map((topic) => (
+                <a
+                  key={topic}
+                  href={HELP_CENTRE_URL || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-4 border border-jj-grey/30 dark:border-gray-700 rounded-xl hover:bg-jj-neutral dark:hover:bg-gray-800 transition-colors group"
+                >
+                  <span className="text-sm text-gray-700 dark:text-gray-300">{topic}</span>
+                  <ExternalLink size={14} className="text-gray-400 group-hover:text-brand transition-colors shrink-0" />
+                </a>
+              ))}
+            </div>
+
+            <a
+              href={HELP_CENTRE_URL || '#'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-gray-900 text-brand rounded-lg text-sm font-semibold hover:bg-gray-800"
+            >
+              Open Help Centre <ExternalLink size={14} />
+            </a>
           </div>
         )}
 

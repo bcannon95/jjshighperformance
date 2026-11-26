@@ -279,7 +279,7 @@ export default function ProgramBuilder({
   // ── Render ───────────────────────────────────────────────────────────────
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 pb-40">
 
       {/* Header */}
       <div className="flex items-center gap-3">
@@ -549,6 +549,7 @@ export default function ProgramBuilder({
                             {/* Add exercise button */}
                             {addExWorkoutId === workout.id ? (
                               <form
+                                ref={(el) => el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })}
                                 onSubmit={handleAddExercise}
                                 className="mt-3 space-y-2 p-3 rounded-lg border border-brand/20 bg-white dark:bg-gray-900"
                               >
@@ -657,6 +658,7 @@ export default function ProgramBuilder({
                   {Array.isArray(workouts) && (
                     addWorkoutPhaseId === phase.id ? (
                       <form
+                        ref={(el) => el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })}
                         onSubmit={handleAddWorkout}
                         className="px-4 pb-3 pt-2 space-y-2 border-t border-jj-grey/10 dark:border-gray-800"
                       >
